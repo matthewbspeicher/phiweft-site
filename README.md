@@ -1,25 +1,27 @@
 # PhiWeft site
 
-The PhiWeft one-page site. Plain static files: HTML, one stylesheet, no JavaScript, no build step, no backend, no form, no tracking.
+The PhiWeft one-page site. Plain static files: HTML, one stylesheet, no JavaScript, no build step, no backend, no form, no tracking. (The page head holds one `application/ld+json` block; that is structured data for search engines, not a script that runs.)
 
-**Status: published on 2026-11-23 at https://matthewbspeicher.github.io/phiweft-site/ from a public repository. No custom domain connected yet.**
+**Status: live at https://phiweft.com since 2026-11-25, served by GitHub Pages from this public repository. First published 2026-11-23.**
 
 ## Layout
 
 ```
 public/            everything a web server needs; copy this folder as-is
   index.html       the page and its copy
+  404.html         shown for any address that does not exist
   css/site.css     all styles (palette and spacing tokens at the top)
   fonts/           Archivo variable font (Latin, Latin Extended) and its license
-  img/             logo mark used in the header
+  img/             logo mark used in the header, and the 1200x630 image used in link previews
   favicon-32.png, apple-touch-icon.png   browser and home-screen icons
-  robots.txt       allows crawlers (launch setting)
+  robots.txt       allows crawlers and points to the sitemap
+  sitemap.xml      lists the one page for search engines
 README.md          this file (not served)
 brand/logo/        logo PNGs on a transparent background, and the original image (not served)
 .github/workflows/pages.yml   manual-only publish to GitHub Pages
 ```
 
-All links inside `public/` are relative, so the folder works from any path or host.
+Links inside `index.html` are relative. The canonical link, the link-preview tags, the sitemap and `404.html` use `https://phiweft.com/` or root-relative paths, so those assume the site is served from the root of that domain.
 
 The page makes no third-party requests. The Archivo typeface is self-hosted in `public/fonts/` under the SIL Open Font License (`public/fonts/OFL.txt`); the files came from Google Fonts (Archivo v25).
 
@@ -56,7 +58,7 @@ Read https://docs.github.com/en/pages/getting-started-with-github-pages/github-p
 
 1. In the repository settings, set Pages to build from GitHub Actions.
 2. Run the "Publish to GitHub Pages" workflow by hand (`.github/workflows/pages.yml`). It only ever runs manually (first run 2026-11-23; run it again after each change to `public/`), and it refuses to publish if it finds draft markers in the page or a blanket `Disallow` in `robots.txt`.
-3. Add the custom domain in the Pages settings, then point DNS at GitHub.
+3. Custom domain: `phiweft.com` is set in the Pages settings (not as a `CNAME` file, because the site deploys from GitHub Actions). See "Domain and DNS" below.
 4. Load the live site and check the page, the fonts and the contact link.
 
 ## Launch checklist
@@ -70,4 +72,16 @@ Read https://docs.github.com/en/pages/getting-started-with-github-pages/github-p
 - [x] GitHub plan: no longer needed. The owner made the repository public on 2026-11-23.
 - [x] GitHub Pages usage rules (see above): the owner chose to publish on 2026-11-23.
 - [x] Published and checked live: page, stylesheet, fonts, icons and logo all load; nothing outside `public/` is served.
-- [ ] Domain and DNS. Not started.
+- [x] Domain and DNS: `phiweft.com` connected on 2026-11-25 with HTTPS enforced (see below).
+- [ ] Owner to send and reply to one test email at `matthew@phiweft.com` after the DNS change. The mail records were confirmed unchanged from DNS, but no message was sent.
+
+## Domain and DNS
+
+`phiweft.com` is registered at Porkbun and uses Porkbun's nameservers. Set up on 2026-11-25:
+
+- The domain is verified for GitHub Pages on the owner's GitHub account. The `_github-pages-challenge-matthewbspeicher` TXT record must stay in DNS, or the verification lapses.
+- Website records: four `A` records on the bare domain (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and a `CNAME` for `www` to `matthewbspeicher.github.io`.
+- Removed: Porkbun's parking records, an `ALIAS` on the bare domain and a wildcard `CNAME` (`*.phiweft.com`), both to `uixie.porkbun.com`. Do not add a wildcard pointing at GitHub Pages; GitHub warns it lets others claim subdomains.
+- Left untouched: the Zoho mail records (three `MX`, the SPF and `zoho-verification` `TXT` records, the `zmail._domainkey` DKIM record) and two `_acme-challenge` `TXT` records that were already there. There is no DMARC record.
+- GitHub issues and renews the certificate (covers `phiweft.com` and `www.phiweft.com`). "Enforce HTTPS" is on.
+- `www.phiweft.com` and the old `matthewbspeicher.github.io/phiweft-site/` address both redirect to `https://phiweft.com/`.
