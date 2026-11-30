@@ -85,7 +85,7 @@ Read https://docs.github.com/en/pages/getting-started-with-github-pages/github-p
 - [x] Domain and DNS: `phiweft.com` connected on 2026-11-25 with HTTPS enforced (see below).
 - [x] Owner sign-off on the added content (2026-11-30): the "Works with" list, the sample record, "How an engagement works", the time-zone line in the bio and the one-page PDF.
 - [x] Google Search Console (2026-11-30): `phiweft.com` added as a Domain property under the owner's Google account and verified by DNS. `sitemap.xml` submitted and read successfully, and indexing requested for the home page.
-- [ ] Owner to send and reply to one test email at `matthew@phiweft.com` after the DNS change. The mail records were confirmed unchanged from DNS, but no message was sent.
+- [x] Test email at `matthew@phiweft.com` after the DNS change: the owner confirmed on 2026-11-30 that sending and replying both work.
 
 ## Domain and DNS
 
