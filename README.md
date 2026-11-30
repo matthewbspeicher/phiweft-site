@@ -84,6 +84,7 @@ Read https://docs.github.com/en/pages/getting-started-with-github-pages/github-p
 - [x] Published and checked live: page, stylesheet, fonts, icons and logo all load; nothing outside `public/` is served.
 - [x] Domain and DNS: `phiweft.com` connected on 2026-11-25 with HTTPS enforced (see below).
 - [x] Owner sign-off on the added content (2026-11-30): the "Works with" list, the sample record, "How an engagement works", the time-zone line in the bio and the one-page PDF.
+- [x] Google Search Console (2026-11-30): `phiweft.com` added as a Domain property under the owner's Google account and verified by DNS. `sitemap.xml` submitted and read successfully, and indexing requested for the home page.
 - [ ] Owner to send and reply to one test email at `matthew@phiweft.com` after the DNS change. The mail records were confirmed unchanged from DNS, but no message was sent.
 
 ## Domain and DNS
@@ -95,5 +96,6 @@ Read https://docs.github.com/en/pages/getting-started-with-github-pages/github-p
 - Removed: Porkbun's parking records, an `ALIAS` on the bare domain and a wildcard `CNAME` (`*.phiweft.com`), both to `uixie.porkbun.com`. Do not add a wildcard pointing at GitHub Pages; GitHub warns it lets others claim subdomains.
 - Left untouched: the Zoho mail records (three `MX`, the SPF and `zoho-verification` `TXT` records, the `zmail._domainkey` DKIM record) and two `_acme-challenge` `TXT` records that were already there.
 - Added 2026-11-30: a DMARC record, `_dmarc` `TXT` `v=DMARC1; p=none;`. It is monitor-only and has no reporting address.
+- Added 2026-11-30: a `google-site-verification` `TXT` record on the bare domain. It proves ownership to Google Search Console and must stay in DNS, or the verification lapses.
 - GitHub issues and renews the certificate (covers `phiweft.com` and `www.phiweft.com`). "Enforce HTTPS" is on.
 - `www.phiweft.com` and the old `matthewbspeicher.github.io/phiweft-site/` address both redirect to `https://phiweft.com/`.
