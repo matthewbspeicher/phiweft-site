@@ -21,7 +21,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* Palette */
   --paper: #F5F1E8;       /* warm off-white */
@@ -50,6 +50,18 @@
   --measure: 34rem;
   --page: 72rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* Dark mode follows the reader's system setting. Same tokens, darker values. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0E1A30;       /* deep navy */
+    --paper-deep: #15233F;  /* one step up, for the example panel */
+    --ink: #F1ECE0;         /* warm off-white text */
+    --ink-soft: #B3BDCB;
+    --rule: #2B3B58;
+    --teal: #6CC0CC;        /* lighter teal, readable on navy */
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -139,6 +151,10 @@ a:hover { text-decoration-color: var(--teal); text-decoration-thickness: 2px; }
 }
 .hero-aside { color: var(--ink-soft); font-size: 0.95rem; max-width: 17rem; line-height: 1.45; }
 .weave { width: 100%; height: auto; display: block; }
+.weave .w-warp { stroke: var(--ink-soft); }
+.weave .w-halo { stroke: var(--paper); }
+.weave .w-ink { stroke: var(--ink); }
+.weave .w-teal { stroke: var(--teal); }
 
 .button {
   display: inline-block;

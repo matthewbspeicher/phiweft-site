@@ -16,7 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="PhiWeft. Real-time data. Reliably connected.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F1E8">
+<meta name="theme-color" content="#F5F1E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1A30" media="(prefers-color-scheme: dark)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -42,7 +43,10 @@
 
 <header class="wrap masthead">
   <a class="wordmark" href="#top" aria-label="PhiWeft, back to top">
-    <img src="img/phiweft-mark.png" alt="" width="90" height="112">
+    <picture>
+      <source srcset="img/phiweft-mark-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="img/phiweft-mark.png" alt="" width="90" height="112">
+    </picture>
     PhiWeft
   </a>
   <nav class="nav" aria-label="On this page">
@@ -70,17 +74,17 @@
       <!-- Three strands arrive crossed and settle into an over-under weave. Static; decorative. -->
       <svg class="weave" viewBox="0 0 560 340" aria-hidden="true" fill="none" stroke-linecap="round">
         <!-- warp -->
-        <path stroke="#46546A" stroke-width="2" d="M300 66V274M337 66V274M374 66V274M411 66V274M448 66V274M485 66V274M522 66V274"/>
+        <path class="w-warp" stroke-width="2" d="M300 66V274M337 66V274M374 66V274M411 66V274M448 66V274M485 66V274M522 66V274"/>
         <!-- weft: each strand has a paper-coloured halo so it passes over what is beneath it -->
-        <path stroke="#F5F1E8" stroke-width="11" d="M4 176C96 176 158 230 250 230H556"/>
-        <path stroke="#132444" stroke-width="3.5" d="M4 176C96 176 158 230 250 230H556"/>
-        <path stroke="#F5F1E8" stroke-width="11" d="M4 84C112 84 148 170 250 170H556"/>
-        <path stroke="#132444" stroke-width="3.5" d="M4 84C112 84 148 170 250 170H556"/>
-        <path stroke="#F5F1E8" stroke-width="11" d="M4 262C116 262 150 110 250 110H556"/>
-        <path stroke="#236B78" stroke-width="3.5" d="M4 262C116 262 150 110 250 110H556"/>
+        <path class="w-halo" stroke-width="11" d="M4 176C96 176 158 230 250 230H556"/>
+        <path class="w-ink" stroke-width="3.5" d="M4 176C96 176 158 230 250 230H556"/>
+        <path class="w-halo" stroke-width="11" d="M4 84C112 84 148 170 250 170H556"/>
+        <path class="w-ink" stroke-width="3.5" d="M4 84C112 84 148 170 250 170H556"/>
+        <path class="w-halo" stroke-width="11" d="M4 262C116 262 150 110 250 110H556"/>
+        <path class="w-teal" stroke-width="3.5" d="M4 262C116 262 150 110 250 110H556"/>
         <!-- alternate crossings: warp passes over weft -->
-        <path stroke="#F5F1E8" stroke-width="11" stroke-linecap="butt" d="M337 103V117M411 103V117M485 103V117M300 163V177M374 163V177M448 163V177M522 163V177M337 223V237M411 223V237M485 223V237"/>
-        <path stroke="#46546A" stroke-width="2" d="M337 96V124M411 96V124M485 96V124M300 156V184M374 156V184M448 156V184M522 156V184M337 216V244M411 216V244M485 216V244"/>
+        <path class="w-halo" stroke-width="11" stroke-linecap="butt" d="M337 103V117M411 103V117M485 103V117M300 163V177M374 163V177M448 163V177M522 163V177M337 223V237M411 223V237M485 223V237"/>
+        <path class="w-warp" stroke-width="2" d="M337 96V124M411 96V124M485 96V124M300 156V184M374 156V184M448 156V184M522 156V184M337 216V244M411 216V244M485 216V244"/>
       </svg>
     </div>
   </section>

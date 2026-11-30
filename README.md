@@ -10,9 +10,9 @@ The PhiWeft one-page site. Plain static files: HTML, one stylesheet, no JavaScri
 public/            everything a web server needs; copy this folder as-is
   index.html       the page and its copy
   404.html         shown for any address that does not exist
-  css/site.css     all styles (palette and spacing tokens at the top)
+  css/site.css     all styles (palette and spacing tokens at the top; dark-mode values right below them)
   fonts/           Archivo variable font (Latin, Latin Extended) and its license
-  img/             logo mark used in the header, and the 1200x630 image used in link previews
+  img/             logo mark used in the header (plus a brightened copy for dark mode), and the 1200x630 image used in link previews
   favicon-32.png, apple-touch-icon.png   browser and home-screen icons
   phiweft-readiness-review.pdf   one-page scope, linked from the readiness review section
   robots.txt       allows crawlers and points to the sitemap
