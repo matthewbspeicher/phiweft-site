@@ -20,6 +20,7 @@ public/            everything a web server needs; copy this folder as-is
 README.md          this file (not served)
 brand/logo/        logo PNGs on a transparent background, and the original image (not served)
 brand/one-pager/   source page for the readiness review PDF (not served)
+brand/linkedin/    LinkedIn cover images, their source pages, and a brightened mark for navy backgrounds (not served)
 .github/workflows/pages.yml   manual-only publish to GitHub Pages
 ```
 
@@ -33,6 +34,14 @@ The PDF repeats copy from `public/index.html`. If the readiness review wording c
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf=public/phiweft-readiness-review.pdf "file://$PWD/brand/one-pager/readiness-review.html"
+```
+
+## Rebuilding the LinkedIn covers
+
+The two covers in `brand/linkedin/` were uploaded to LinkedIn on 2026-11-30: `cover-profile.html` (1584x396) for the owner's profile and `cover-page.html` (1128x191) for the PhiWeft page. Each PNG is exported at twice that size. To rebuild one after editing its source page, run this from `brand/linkedin/`, changing the size and file names for the page cover:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=2 --window-size=1584,396 --screenshot=phiweft-linkedin-cover-profile.png "file://$PWD/cover-profile.html"
 ```
 
 ## Preview locally
