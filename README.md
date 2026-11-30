@@ -82,6 +82,7 @@ Read https://docs.github.com/en/pages/getting-started-with-github-pages/github-p
 - The domain is verified for GitHub Pages on the owner's GitHub account. The `_github-pages-challenge-matthewbspeicher` TXT record must stay in DNS, or the verification lapses.
 - Website records: four `A` records on the bare domain (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and a `CNAME` for `www` to `matthewbspeicher.github.io`.
 - Removed: Porkbun's parking records, an `ALIAS` on the bare domain and a wildcard `CNAME` (`*.phiweft.com`), both to `uixie.porkbun.com`. Do not add a wildcard pointing at GitHub Pages; GitHub warns it lets others claim subdomains.
-- Left untouched: the Zoho mail records (three `MX`, the SPF and `zoho-verification` `TXT` records, the `zmail._domainkey` DKIM record) and two `_acme-challenge` `TXT` records that were already there. There is no DMARC record.
+- Left untouched: the Zoho mail records (three `MX`, the SPF and `zoho-verification` `TXT` records, the `zmail._domainkey` DKIM record) and two `_acme-challenge` `TXT` records that were already there.
+- Added 2026-11-30: a DMARC record, `_dmarc` `TXT` `v=DMARC1; p=none;`. It is monitor-only and has no reporting address.
 - GitHub issues and renews the certificate (covers `phiweft.com` and `www.phiweft.com`). "Enforce HTTPS" is on.
 - `www.phiweft.com` and the old `matthewbspeicher.github.io/phiweft-site/` address both redirect to `https://phiweft.com/`.
