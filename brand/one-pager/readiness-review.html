@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Airport Integration Readiness Review | PhiWeft</title>
+<style>
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;src:url("../../public/fonts/archivo-latin.woff2") format("woff2");}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{width:8.5in;height:11in;padding:0.6in 0.7in;background:#F5F1E8;color:#132444;font-family:"Archivo",sans-serif;font-size:10.5pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact;display:flex;flex-direction:column}
+h1,h2,h3,p,ol,dl,dd{margin:0} ol{padding:0;list-style:none}
+.brand{display:flex;align-items:center;gap:9pt;font-size:15pt;font-weight:650;font-stretch:118%;letter-spacing:-0.015em}
+.brand img{height:30pt;width:auto}
+h1{font-size:27pt;line-height:1.05;font-weight:600;font-stretch:112%;letter-spacing:-0.025em;margin-top:22pt}
+.lead{font-size:12.5pt;line-height:1.4;margin-top:9pt;max-width:5.6in}
+.flag{display:inline-block;border:1px solid #132444;border-radius:3px;padding:3pt 7pt;font-size:8.5pt;font-weight:600;margin-top:13pt}
+.steps{counter-reset:s;margin-top:13pt}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30pt 1fr;gap:8pt;padding:9pt 0;border-top:1px solid #132444}
+.steps li::before{content:counter(s);font-size:22pt;font-weight:300;font-stretch:112%;line-height:0.95;color:#236B78}
+h3{font-size:12pt;font-weight:600;font-stretch:112%;line-height:1.2}
+.steps p{margin-top:2pt}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20pt;padding-top:10pt;border-top:1px solid #132444}
+dt{font-weight:650;font-stretch:106%} dd{color:#46546A;margin-top:2pt}
+.terms{margin-top:14pt;background:#ECE6D8;padding:11pt 13pt;border-left:3pt solid #236B78}
+.terms p+p{margin-top:5pt}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #236B78;padding-top:10pt}
+.foot .who{max-width:4.4in;color:#46546A;font-size:9.5pt}
+.foot .contact{text-align:right;font-weight:650;font-stretch:106%;font-size:12pt}
+.foot .contact span{display:block;font-weight:400;font-size:8.5pt;color:#46546A}
+a{color:inherit;text-decoration:none}
+</style></head><body>
+<div class="brand"><img src="../logo/phiweft-mark-512.png" alt="">PhiWeft</div>
+<h1>Airport Integration Readiness Review</h1>
+<p class="lead">A fixed scope a prime contractor can add to a delivery plan: one flight-data feed or one passenger-display interface, checked before go-live.</p>
+<p><span class="flag">Illustrative scope. An example of how the work is framed, not past PhiWeft work.</span></p>
+<ol class="steps">
+<li><div><h3>Trace it from source to screen</h3><p>Follow the data hop by hop, from the source system through each interface to the passenger display. Write down what every stage receives, changes and passes on.</p></div></li>
+<li><div><h3>Replay late and out-of-order updates</h3><p>Using approved test data, replay updates that arrive late, repeated or out of order. Record what the displays show and when they show it.</p></div></li>
+<li><div><h3>Deliver a pass/fail record and a short list of fixes</h3><p>Each case is marked pass or fail, with the steps to reproduce it. Failures come with a short list of fixes, ordered by what to do first.</p></div></li>
+</ol>
+<dl class="two">
+<div><dt>What you provide</dt><dd>The interface specification, access to a test environment, and test data your team has approved for use.</dd></div>
+<div><dt>What you receive</dt><dd>A written pass/fail record your team can attach to a sign-off, and the list of fixes.</dd></div>
+</dl>
+<div class="terms">
+<p><strong>How it is agreed.</strong> We agree on the scope, deliverables, and fixed fee before a readiness review begins. How long it takes depends on the interface and is settled at the same time.</p>
+<p><strong>How it is done.</strong> PhiWeft works remotely from the US Eastern time zone, against your test environment.</p>
+</div>
+<div class="foot">
+<p class="who">PhiWeft is the independent practice of Matthew Speicher, a hands-on software engineer with experience in airport operations software, passenger information systems, and release testing.</p>
+<p class="contact"><a href="mailto:matthew@phiweft.com?subject=Readiness%20review">matthew@phiweft.com</a><span><a href="https://phiweft.com/">phiweft.com</a> · © 2026 PhiWeft, LLC</span></p>
+</div>
+</body></html>

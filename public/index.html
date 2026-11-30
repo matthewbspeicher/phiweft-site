@@ -48,6 +48,7 @@
   <nav class="nav" aria-label="On this page">
     <a href="#services">What PhiWeft does</a>
     <a href="#engagement">Readiness review</a>
+    <a href="#how">How it works</a>
     <a href="#about">Who’s behind it</a>
     <a class="nav-contact" href="#contact">Contact</a>
   </nav>
@@ -110,6 +111,16 @@
         </div>
 
         <div class="when">
+          <h3>Works with</h3>
+          <ul>
+            <li><strong>Flight-data feeds.</strong> Airport operational database (AODB) interfaces, and feeds from airlines and data providers.</li>
+            <li><strong>Passenger displays.</strong> Flight information displays (FIDS), gate and baggage screens, and the systems that drive them.</li>
+            <li><strong>APIs and messaging.</strong> REST APIs, JSON and XML payloads, webhooks and message queues between operational systems.</li>
+            <li><strong>Test automation.</strong> Replay harnesses, end-to-end and regression tests, and release testing.</li>
+          </ul>
+        </div>
+
+        <div class="when">
           <h3>Bring PhiWeft in when</h3>
           <ul>
             <li>A new feed or interface is going live and needs to be built, mapped or checked.</li>
@@ -163,7 +174,74 @@
             <dd>A written pass/fail record your team can attach to a sign-off, and the list of fixes.</dd>
           </div>
         </dl>
+
+        <figure class="sample">
+          <figcaption><strong>Sample record layout.</strong> The entries are made up to show the format.</figcaption>
+          <table>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Expected</th><th scope="col">Observed</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Case">Gate change arrives after a later time update</td>
+                <td data-label="Expected">Display keeps the later time and shows the new gate</td>
+                <td data-label="Observed">Later time kept, new gate shown</td>
+                <td data-label="Result"><span class="result pass">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-label="Case">The same update is delivered twice</td>
+                <td data-label="Expected">Display unchanged, no duplicate row</td>
+                <td data-label="Observed">Unchanged, no duplicate</td>
+                <td data-label="Result"><span class="result pass">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-label="Case">A delay arrives after the cancellation that replaced it</td>
+                <td data-label="Expected">Flight stays cancelled</td>
+                <td data-label="Observed">Display went back to delayed</td>
+                <td data-label="Result"><span class="result fail">Fail</span> Fix 1</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
+
+        <p class="download"><a href="phiweft-readiness-review.pdf">Download the one-page scope (PDF)</a></p>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="how-h">How an engagement works</h2>
+        <p class="section-intro">Small, defined pieces of work, agreed in writing before anything starts.</p>
+      </div>
+
+      <ol class="steps steps-plain">
+        <li class="step">
+          <div>
+            <h3>Start with a short conversation</h3>
+            <p>By email or on a call: which systems are involved, what should be flowing between them, and when it has to work.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Agree the scope before work starts</h3>
+            <p>We agree on the scope, deliverables, and fixed fee before a readiness review begins. How long it takes depends on the interface and is settled at the same time. Longer engagements are worked out in conversation.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>The work, done remotely</h3>
+            <p>PhiWeft works remotely from the US Eastern time zone, against your test environment.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div>
+            <h3>Handover</h3>
+            <p>You receive the deliverables named in the scope, and what your team needs to run the checks again.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -172,7 +250,7 @@
       <h2 id="about-h">Who’s behind it</h2>
       <div class="bio">
         <p class="name">Matthew Speicher is a hands-on software engineer with experience in airport operations software, passenger information systems, and release testing.</p>
-        <p>PhiWeft is Matthew’s independent practice. The person you talk to about the work is the person who does it.</p>
+        <p>PhiWeft is Matthew’s independent practice, working remotely from the US Eastern time zone. The person you talk to about the work is the person who does it.</p>
       </div>
     </div>
   </section>

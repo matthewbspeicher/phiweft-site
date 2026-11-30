@@ -115,7 +115,7 @@ a:hover { text-decoration-color: var(--teal); text-decoration-thickness: 2px; }
 }
 .wordmark img { height: 2.2rem; width: auto; flex: none; display: block; }
 .nav { display: flex; gap: var(--s1); font-size: 0.95rem; }
-.nav a { text-decoration: none; padding-block: var(--s-2); border-bottom: 1px solid transparent; }
+.nav a { white-space: nowrap; text-decoration: none; padding-block: var(--s-2); border-bottom: 1px solid transparent; }
 .nav a:hover { border-bottom-color: var(--teal); }
 
 /* Hero */
@@ -221,6 +221,21 @@ a:hover { text-decoration-color: var(--teal); text-decoration-thickness: 2px; }
 .scope dt { font-weight: 650; font-stretch: 106%; }
 .scope dd { margin-top: var(--s-2); color: var(--ink-soft); }
 
+.steps-plain { margin-top: 0; }
+.steps-plain .step:first-child { border-top-width: 2px; }
+.when li strong { font-weight: 650; }
+
+/* Sample record */
+.sample { margin-top: var(--s2); }
+.sample figcaption { font-size: var(--t-small); margin-bottom: var(--s-1); }
+.sample table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.4; background: var(--paper); }
+.sample th, .sample td { text-align: left; vertical-align: top; padding: var(--s-1) 0.8rem; border: 1px solid var(--rule); }
+.sample th { font-size: var(--t-small); font-weight: 650; font-stretch: 106%; border-bottom-color: var(--ink); }
+.result { display: inline-block; font-weight: 650; font-size: var(--t-small); padding: 0.05rem 0.45rem; border-radius: 3px; border: 1px solid var(--ink); }
+.result.pass { background: var(--teal); border-color: var(--teal); color: var(--paper); }
+.result.fail { background: var(--paper); color: var(--ink); }
+.download { margin-top: var(--s1); font-weight: 600; }
+
 /* Who's behind it */
 .bio p { max-width: var(--measure); }
 .bio p + p { margin-top: var(--s0); }
@@ -239,6 +254,11 @@ a:hover { text-decoration-color: var(--teal); text-decoration-thickness: 2px; }
 .footer { border-top: 1px solid var(--rule); padding-block: var(--s1) var(--s2); font-size: var(--t-small); color: var(--ink-soft); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s1); }
 
+/* Five nav links need room; below this only Contact stays */
+@media (max-width: 58rem) {
+  .nav a:not(.nav-contact) { display: none; }
+}
+
 /* Phone and narrow tablet */
 @media (max-width: 52rem) {
   .hero { padding-block: var(--s2) var(--s3); }
@@ -250,9 +270,14 @@ a:hover { text-decoration-color: var(--teal); text-decoration-thickness: 2px; }
   .section-intro { max-width: var(--measure); }
 }
 @media (max-width: 40rem) {
-  .nav a:not(.nav-contact) { display: none; }
   .services, .scope { grid-template-columns: 1fr; gap: var(--s1); }
   .service-ai { grid-template-columns: 1fr; gap: var(--s-2); }
   .hero-actions .button { width: 100%; text-align: center; }
   .hero-aside { max-width: none; }
+  .sample thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sample table, .sample tbody, .sample tr, .sample td { display: block; }
+  .sample tr { border: 1px solid var(--rule); padding: var(--s-1) 0.8rem; }
+  .sample tr + tr { border-top: 0; }
+  .sample td { border: 0; padding: 0.2rem 0; }
+  .sample td::before { content: attr(data-label); display: block; font-size: var(--t-small); font-weight: 650; color: var(--ink-soft); }
 }

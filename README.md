@@ -14,16 +14,26 @@ public/            everything a web server needs; copy this folder as-is
   fonts/           Archivo variable font (Latin, Latin Extended) and its license
   img/             logo mark used in the header, and the 1200x630 image used in link previews
   favicon-32.png, apple-touch-icon.png   browser and home-screen icons
+  phiweft-readiness-review.pdf   one-page scope, linked from the readiness review section
   robots.txt       allows crawlers and points to the sitemap
   sitemap.xml      lists the one page for search engines
 README.md          this file (not served)
 brand/logo/        logo PNGs on a transparent background, and the original image (not served)
+brand/one-pager/   source page for the readiness review PDF (not served)
 .github/workflows/pages.yml   manual-only publish to GitHub Pages
 ```
 
 Links inside `index.html` are relative. The canonical link, the link-preview tags, the sitemap and `404.html` use `https://phiweft.com/` or root-relative paths, so those assume the site is served from the root of that domain.
 
 The page makes no third-party requests. The Archivo typeface is self-hosted in `public/fonts/` under the SIL Open Font License (`public/fonts/OFL.txt`); the files came from Google Fonts (Archivo v25).
+
+## Rebuilding the one-page PDF
+
+The PDF repeats copy from `public/index.html`. If the readiness review wording changes, edit `brand/one-pager/readiness-review.html` to match and rebuild it with Chrome:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf=public/phiweft-readiness-review.pdf "file://$PWD/brand/one-pager/readiness-review.html"
+```
 
 ## Preview locally
 
@@ -73,6 +83,7 @@ Read https://docs.github.com/en/pages/getting-started-with-github-pages/github-p
 - [x] GitHub Pages usage rules (see above): the owner chose to publish on 2026-11-23.
 - [x] Published and checked live: page, stylesheet, fonts, icons and logo all load; nothing outside `public/` is served.
 - [x] Domain and DNS: `phiweft.com` connected on 2026-11-25 with HTTPS enforced (see below).
+- [x] Owner sign-off on the added content (2026-11-30): the "Works with" list, the sample record, "How an engagement works", the time-zone line in the bio and the one-page PDF.
 - [ ] Owner to send and reply to one test email at `matthew@phiweft.com` after the DNS change. The mail records were confirmed unchanged from DNS, but no message was sent.
 
 ## Domain and DNS
